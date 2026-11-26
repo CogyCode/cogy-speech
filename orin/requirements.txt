@@ -1,0 +1,17 @@
+# Python packages for the Cogy Speech services, pinned. Tested on a Jetson
+# Orin Nano Super, Ubuntu 24.04, Python 3.12. install.sh installs them into
+# /opt/cogy-speech/venv, then replaces onnxruntime with NVIDIA's onnxruntime-gpu
+# for Kokoro on the GPU.
+fastapi==0.143.2
+uvicorn[standard]==0.54.0
+python-multipart==0.0.32
+httpx==0.28.1
+pydantic==2.14.1
+numpy==2.5.4
+soundfile==0.14.0
+onnxruntime==1.31.0
+piper-tts==1.8.0
+kokoro-onnx==0.6.1
+# Full static ffmpeg (the Jetson ffmpeg package lacks MP3/AAC).
+imageio-ffmpeg==0.6.0
+pytest==9.1.1

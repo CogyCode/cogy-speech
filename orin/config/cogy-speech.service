@@ -1,0 +1,32 @@
+# The Cogy Speech API (speech/api.py) on the private network address, the
+# only Cogy Speech listener on the network. install.sh fills in the @...@
+# values; the rest of its settings come from speech.env.
+#
+# Starts after speech to text, text to speech, the firewall rules and
+# Tailscale. The private address appears some seconds after boot: it waits
+# for it rather than ever binding to another interface.
+[Unit]
+Description=@NAME@ (@ROLE@) on http://@PRIVATE_IP@:@PORT@
+Wants=network-online.target tailscaled.service @STT_SERVICE_NAME@.service @TTS_SERVICE_NAME@.service @FIREWALL_SERVICE_NAME@.service
+After=network-online.target tailscaled.service @STT_SERVICE_NAME@.service @TTS_SERVICE_NAME@.service @FIREWALL_SERVICE_NAME@.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=exec
+User=@SERVICE_USER@
+Group=@SERVICE_USER@
+EnvironmentFile=@ENV_FILE@
+Environment=PYTHONUNBUFFERED=1 COGY_CONFIG=@ENV_FILE@
+WorkingDirectory=@INSTALL_DIR@
+ExecStartPre=/bin/sh -c 'for i in $(seq 1 120); do ip -4 -o addr show | grep -q " @PRIVATE_IP@/" && exit 0; sleep 1; done; echo "@PRIVATE_IP@ not present" >&2; exit 1'
+ExecStart=@VENV_DIR@/bin/uvicorn speech.api:app --host @PRIVATE_IP@ --port @PORT@ --no-server-header
+Restart=always
+RestartSec=5
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

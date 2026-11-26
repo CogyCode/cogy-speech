@@ -1,0 +1,21 @@
+# SHA-256 of every model file install.sh may download, by its path under
+# INSTALL_DIR/models. A download whose hash is not listed here, or does not
+# match, stops the installer. To add a whisper model or a voice, add its files
+# here, at the revision pinned in settings.env.
+
+# whisper.cpp models (WHISPER_MODEL_REVISION)
+394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2  whisper/ggml-large-v3-turbo-q5_0.bin
+1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69  whisper/ggml-large-v3-turbo.bin
+1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b  whisper/ggml-small.bin
+c6138d6d58ecc8322097e0f987c32f1be8bb0a18532a3f88f734d1bbf9c41e5d  whisper/ggml-small.en.bin
+a03779c86df3323075f5e796cb2ce5029f00ec8869eee3fdfb897afe36c6d002  whisper/ggml-base.en.bin
+
+# Piper voices (PIPER_VOICES_REVISION)
+62ba183a504cfcd8816ec1b50ee856ed318ccc9dd22fd0bedd7d839c95dfa20e  piper/en_GB-jenny_dioco-medium.onnx
+2d28804145e37cf6b277d17417769a2c84f6e4157273678dfe495240cc6e00e9  piper/en_GB-jenny_dioco-medium.onnx.json
+0a309668932205e762801f1efc2736cd4b0120329622adf62be09e56339d3330  piper/en_GB-alan-medium.onnx
+c0f0d124e5895c00e7c03b35dcc8287f319a6998a365b182deb5c8e752ee8c1e  piper/en_GB-alan-medium.onnx.json
+
+# Kokoro-82M (KOKORO_URL)
+7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5  kokoro/kokoro-v1.0.onnx
+bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d  kokoro/voices-v1.0.bin

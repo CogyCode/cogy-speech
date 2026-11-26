@@ -1,0 +1,17 @@
+# Sets the Jetson's power mode (nvpmodel) and runs jetson_clocks at boot,
+# before speech to text and text to speech start. install.sh fills in the
+# @...@ values.
+[Unit]
+Description=@NAME@ power mode (nvpmodel @POWER_MODE@, jetson_clocks)
+After=nvpmodel.service
+Before=@STT_SERVICE_NAME@.service @TTS_SERVICE_NAME@.service @SERVICE_NAME@.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# Switch mode only when needed; changing mode can ask for a reboot otherwise.
+ExecStart=/bin/sh -c 'nvpmodel -q | grep -qx "NV Power Mode: @POWER_MODE@" || nvpmodel -m @POWER_MODE_ID@'
+ExecStart=/usr/bin/jetson_clocks
+
+[Install]
+WantedBy=multi-user.target

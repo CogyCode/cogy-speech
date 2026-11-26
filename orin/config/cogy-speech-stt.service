@@ -1,0 +1,30 @@
+# Speech to text: whisper.cpp's whisper-server on the GPU, on 127.0.0.1 only.
+# install.sh fills in the @...@ values; the model and language come from
+# speech.env. whisper-server uses the GPU by default (-ng turns it off); its
+# startup log shows "use gpu = 1" and the CUDA device.
+[Unit]
+Description=@NAME@ speech to text (whisper.cpp, CUDA) on 127.0.0.1:@STT_PORT@
+Wants=@POWER_SERVICE_NAME@.service
+After=network.target @POWER_SERVICE_NAME@.service
+
+[Service]
+Type=exec
+User=@SERVICE_USER@
+Group=@SERVICE_USER@
+SupplementaryGroups=video render
+EnvironmentFile=@ENV_FILE@
+ExecStart=@INSTALL_DIR@/whisper.cpp/build/bin/whisper-server \
+    --host 127.0.0.1 --port @STT_PORT@ \
+    --model ${WHISPER_MODEL} --language ${WHISPER_LANGUAGE} \
+    --threads ${WHISPER_THREADS} --flash-attn
+Restart=always
+RestartSec=3
+Nice=-5
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,6 @@
+_LOCAL
+__pycache__/
+*.pyc
+.pytest_cache/
+venv/
+bench*.json

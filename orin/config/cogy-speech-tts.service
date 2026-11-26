@@ -1,0 +1,28 @@
+# Text to speech: Piper (CPU) and Kokoro (GPU) voices kept loaded by
+# speech/tts_server.py, on 127.0.0.1 only. install.sh fills in the @...@
+# values; the voices come from speech.env.
+[Unit]
+Description=@NAME@ text to speech (Piper, Kokoro) on 127.0.0.1:@TTS_PORT@
+Wants=@POWER_SERVICE_NAME@.service
+After=network.target @POWER_SERVICE_NAME@.service
+
+[Service]
+Type=exec
+User=@SERVICE_USER@
+Group=@SERVICE_USER@
+# GPU access for Kokoro when KOKORO_DEVICE=cuda.
+SupplementaryGroups=video render
+EnvironmentFile=@ENV_FILE@
+Environment=PYTHONUNBUFFERED=1 COGY_CONFIG=@ENV_FILE@
+WorkingDirectory=@INSTALL_DIR@
+ExecStart=@VENV_DIR@/bin/uvicorn speech.tts_server:app --host 127.0.0.1 --port @TTS_PORT@ --log-level warning
+Restart=always
+RestartSec=3
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
